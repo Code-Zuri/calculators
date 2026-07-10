@@ -3,189 +3,162 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Práctica de Laboratorio - DWI</title>
+    <title>Portal - Práctica de Laboratorio</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <aside class="sidebar">
-        
-        <nav class="sidebar-nav">
-            <ul class="nav-list">
-                <li>
-                    <a href="#" class="nav-link active" data-target="p1">
-                        <span class="nav-icon">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <circle cx="12" cy="12" r="10"/>
-                                <polyline points="12 6 12 12 16 14"/>
-                            </svg>
-                        </span>
-                        <span class="nav-label">Calculadora de Edad</span>
-                    </a>
-                </li>
-                <li>
-                    <a href="#" class="nav-link" data-target="p2">
-                        <span class="nav-icon">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/>
-                            </svg>
-                        </span>
-                        <span class="nav-label">Convertidor Térmico</span>
-                    </a>
-                </li>
-                <li>
-                    <a href="#" class="nav-link" data-target="p3">
-                        <span class="nav-icon">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M9 11l3 3L22 4"/>
-                                <path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/>
-                            </svg>
-                        </span>
-                        <span class="nav-label">Gestor de Tareas</span>
-                    </a>
-                </li>
-            </ul>
-        </nav>
+    <button class="menu-btn" onclick="toggleMenu()" aria-label="Menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
 
-        <div class="sidebar-footer">
-        </div>
-    </aside>
+    <div class="sidebar-overlay" onclick="toggleMenu()"></div>
 
-    <div class="main-wrapper">
+    
 
+    <div class="main">
+        <header class="topbar">
+            <span class="topbar-title" id="page-title">Calculadora de Edad</span>
+            <div class="topbar-profile">
+                <div class="avatar">U</div>
+            </div>
+        </header>
 
-        <main class="content-area">
-            <section id="p1" class="content-section">
-                <div class="section-header">
-                    <h1 class="section-title">Calculadora de Edad</h1>
-                    <p class="section-subtitle">Calcula los años y meses transcurridos desde tu nacimiento sin usar el input date nativo.</p>
+        <main class="content">
+            <!-- P1: Age -->
+            <section id="p1" class="page-section">
+                <div class="page-header">
+                    <h1 class="page-title">Tiempo Transcurrido</h1>
+                    <p class="page-desc">Calcula los años y meses transcurridos desde tu nacimiento.</p>
+                </div>
+
+                <!-- PILL NAVBAR -->
+                <div class="pill-nav">
+                    <button class="pill-btn active" data-target="p1">Edad</button>
+                    <button class="pill-btn" data-target="p2">Térmico</button>
+                    <button class="pill-btn" data-target="p3">Tareas</button>
                 </div>
 
                 <div class="card">
-                    <div class="card-body">
-                        <form id="age-form" class="form-stack">
-                            <div class="form-group">
-                                <label class="form-label">Fecha de Nacimiento</label>
-                                <div class="date-picker-row">
-                                    <div class="field-wrapper">
-                                        <label class="field-hint">Día</label>
-                                        <select id="birth-day" class="form-select" required>
-                                            <option value="">Seleccionar</option>
-                                        </select>
-                                    </div>
-                                    <div class="field-wrapper">
-                                        <label class="field-hint">Mes</label>
-                                        <select id="birth-month" class="form-select" required>
-                                            <option value="">Seleccionar</option>
-                                        </select>
-                                    </div>
-                                    <div class="field-wrapper">
-                                        <label class="field-hint">Año</label>
-                                        <select id="birth-year" class="form-select" required>
-                                            <option value="">Seleccionar</option>
-                                        </select>
-                                    </div>
+                    <form id="age-form" class="form-stack">
+                        <div class="form-group">
+                            <span class="form-label">Fecha de nacimiento</span>
+                            <div class="date-row">
+                                <div class="form-group">
+                                    <span class="form-label">Día</span>
+                                    <select id="birth-day" class="form-select" required><option value="">--</option></select>
+                                </div>
+                                <div class="form-group">
+                                    <span class="form-label">Mes</span>
+                                    <select id="birth-month" class="form-select" required><option value="">--</option></select>
+                                </div>
+                                <div class="form-group">
+                                    <span class="form-label">Año</span>
+                                    <select id="birth-year" class="form-select" required><option value="">--</option></select>
                                 </div>
                             </div>
-                            <div class="form-actions">
-                                <button type="submit" class="btn btn-primary">Calcular Tiempo</button>
-                            </div>
-                        </form>
-                    </div>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">Calcular</button>
+                        </div>
+                    </form>
                 </div>
 
                 <div id="age-result" class="result-card hidden">
                     <div class="result-icon">
-                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <circle cx="12" cy="12" r="10"/>
-                            <polyline points="12 6 12 12 16 14"/>
-                        </svg>
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
                     </div>
-                    <div class="result-content"></div>
+                    <div id="age-result-content"></div>
                 </div>
             </section>
 
-            <section id="p2" class="content-section hidden">
-                <div class="section-header">
-                    <h1 class="section-title">Convertidor de Unidades Térmicas</h1>
-                    <p class="section-subtitle">Convierte entre Celsius, Fahrenheit y Kelvin de forma instantánea.</p>
+            <!-- P2: Temp -->
+            <section id="p2" class="page-section hidden">
+                <div class="page-header">
+                    <h1 class="page-title">Convertidor Térmico</h1>
+                    <p class="page-desc">Convierte entre Celsius, Fahrenheit y Kelvin.</p>
+                </div>
+
+                <!-- PILL NAVBAR -->
+                <div class="pill-nav">
+                    <button class="pill-btn" data-target="p1">Edad</button>
+                    <button class="pill-btn active" data-target="p2">Térmico</button>
+                    <button class="pill-btn" data-target="p3">Tareas</button>
                 </div>
 
                 <div class="card">
-                    <div class="card-body">
-                        <form id="temp-form" class="form-stack">
-                            <div class="form-row">
-                                <div class="form-group flex-1">
-                                    <label class="form-label">Valor numérico</label>
-                                    <input type="number" id="temp-value" class="form-input" placeholder="Ej: 25" step="any">
-                                </div>
-                                <div class="form-group flex-1">
-                                    <label class="form-label">Unidad de origen</label>
-                                    <select id="temp-from" class="form-select">
-                                        <option value="">Seleccionar</option>
-                                        <option value="C">Celsius (°C)</option>
-                                        <option value="F">Fahrenheit (°F)</option>
-                                        <option value="K">Kelvin (K)</option>
-                                    </select>
-                                </div>
-                                <div class="form-group flex-1">
-                                    <label class="form-label">Unidad de destino</label>
-                                    <select id="temp-to" class="form-select">
-                                        <option value="">Seleccionar</option>
-                                        <option value="C">Celsius (°C)</option>
-                                        <option value="F">Fahrenheit (°F)</option>
-                                        <option value="K">Kelvin (K)</option>
-                                    </select>
-                                </div>
+                    <form id="temp-form" class="form-stack">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <span class="form-label">Valor</span>
+                                <input type="number" id="temp-value" class="form-input" placeholder="0" step="any">
                             </div>
-                            <div class="form-actions">
-                                <button type="submit" id="temp-submit" class="btn btn-primary" disabled>Convertir</button>
+                            <div class="form-group">
+                                <span class="form-label">Desde</span>
+                                <select id="temp-from" class="form-select">
+                                    <option value="">Unidad</option>
+                                    <option value="C">Celsius (°C)</option>
+                                    <option value="F">Fahrenheit (°F)</option>
+                                    <option value="K">Kelvin (K)</option>
+                                </select>
                             </div>
-                        </form>
-                    </div>
+                            <div class="form-group">
+                                <span class="form-label">Hasta</span>
+                                <select id="temp-to" class="form-select">
+                                    <option value="">Unidad</option>
+                                    <option value="C">Celsius (°C)</option>
+                                    <option value="F">Fahrenheit (°F)</option>
+                                    <option value="K">Kelvin (K)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" id="temp-submit" class="btn btn-primary" disabled>Convertir</button>
+                        </div>
+                    </form>
                 </div>
 
                 <div id="temp-result" class="result-card hidden">
                     <div class="result-icon">
-                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/>
-                        </svg>
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/></svg>
                     </div>
-                    <div class="result-content"></div>
+                    <div id="temp-result-content"></div>
                 </div>
             </section>
 
-            <section id="p3" class="content-section hidden">
-                <div class="section-header">
-                    <h1 class="section-title">Gestión de Actividades Diarias</h1>
-                    <p class="section-subtitle">Organiza tus tareas del día de manera eficiente.</p>
+            <!-- P3: Todo -->
+            <section id="p3" class="page-section hidden">
+                <div class="page-header">
+                    <h1 class="page-title">Actividades Diarias</h1>
+                    <p class="page-desc">Organiza tus tareas del día.</p>
+                </div>
+
+                <!-- PILL NAVBAR -->
+                <div class="pill-nav">
+                    <button class="pill-btn" data-target="p1">Edad</button>
+                    <button class="pill-btn" data-target="p2">Térmico</button>
+                    <button class="pill-btn active" data-target="p3">Tareas</button>
                 </div>
 
                 <div class="card">
-                    <div class="card-body">
-                        <form id="todo-form" class="inline-form">
-                            <div class="input-group">
-                                <input type="text" id="todo-input" class="form-input" placeholder="Escribe una nueva tarea..." required>
-                                <button type="submit" class="btn btn-primary">Agregar</button>
-                            </div>
-                        </form>
-                    </div>
+                    <form id="todo-form" class="inline-form">
+                        <input type="text" id="todo-input" class="form-input" placeholder="Nueva tarea..." required>
+                        <button type="submit" class="btn btn-primary">Agregar</button>
+                    </form>
                 </div>
 
                 <div class="card card-flat">
-                    <div class="card-body">
-                        <ul id="todo-list" class="task-list">
-                            <!-- Tareas dinámicas -->
-                        </ul>
-                    </div>
+                    <ul id="todo-list" class="task-list"></ul>
                 </div>
             </section>
         </main>
     </div>
 
-    <script src="app.js"></script>
+    <script src="app.js">
+   
+    </script>
 </body>
 </html>
