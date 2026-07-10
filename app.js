@@ -1,4 +1,3 @@
-     /* ===== NAVIGATION (sidebar + pills) ===== */
         const navLinks = document.querySelectorAll('.nav-link');
         const pillBtns = document.querySelectorAll('.pill-btn');
         const sections = document.querySelectorAll('.page-section');
@@ -11,13 +10,9 @@
         }
 
         function goTo(target) {
-            // Update sidebar
             navLinks.forEach(l => l.classList.toggle('active', l.dataset.target === target));
-            // Update pills
             pillBtns.forEach(b => b.classList.toggle('active', b.dataset.target === target));
-            // Show section
             sections.forEach(s => s.classList.toggle('hidden', s.id !== target));
-            // Update title
             pageTitle.textContent = titles[target];
             if (window.innerWidth <= 900) toggleMenu();
         }
@@ -30,7 +25,6 @@
             btn.addEventListener('click', () => goTo(btn.dataset.target));
         });
 
-        /* ===== AGE CALCULATOR ===== */
         const daySel = document.getElementById('birth-day');
         const monthSel = document.getElementById('birth-month');
         const yearSel = document.getElementById('birth-year');
@@ -57,7 +51,6 @@
                 <div class="result-label">${total} meses totales · ${d} ${months[m-1]} ${y}</div>`;
         });
 
-        /* ===== TEMP CONVERTER ===== */
         const tv = document.getElementById('temp-value');
         const tf = document.getElementById('temp-from');
         const tt = document.getElementById('temp-to');
@@ -84,7 +77,6 @@
                 <div class="result-label">${orig} ${u[from]} → ${res.toFixed(2)} ${u[to]}</div>`;
         }
 
-        /* ===== TODO MANAGER ===== */
         const todoForm = document.getElementById('todo-form');
         const todoInput = document.getElementById('todo-input');
         const todoList = document.getElementById('todo-list');
